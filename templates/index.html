@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Athenaeum &mdash; Archive &amp; Circulation Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="library">
+
+  <header class="library-header">
+    <div class="header-line"></div>
+    <div class="header-mark">&#10087;</div>
+    <h1 class="library-title">The Athenaeum</h1>
+    <p class="library-subtitle">Archive &amp; Circulation Registry</p>
+    <div class="header-line"></div>
+  </header>
+
+  <nav class="drawer-nav" id="drawer-nav">
+    <button class="drawer-tab active" data-tab="browse"><span class="tab-num">I</span>Browse</button>
+    <button class="drawer-tab" data-tab="add"><span class="tab-num">II</span>Add</button>
+    <button class="drawer-tab" data-tab="search"><span class="tab-num">III</span>Search</button>
+    <button class="drawer-tab" data-tab="issue"><span class="tab-num">IV</span>Issue</button>
+    <button class="drawer-tab" data-tab="return"><span class="tab-num">V</span>Return</button>
+    <button class="drawer-tab" data-tab="available"><span class="tab-num">VI</span>Available</button>
+    <button class="drawer-tab" data-tab="delete"><span class="tab-num">VII</span>Withdraw</button>
+  </nav>
+
+  <main class="drawer-body">
+
+    <!-- BROWSE -->
+    <section id="browse" class="panel active">
+      <div class="panel-head">
+        <h2>Card Catalog</h2>
+        <span class="panel-count" id="browse-count"></span>
+      </div>
+      <div class="card-grid" id="browse-grid"></div>
+    </section>
+
+    <!-- ADD -->
+    <section id="add" class="panel">
+      <div class="panel-head"><h2>New Accession</h2></div>
+      <form id="add-form" class="ledger-form">
+        <label>Title
+          <input type="text" name="title" placeholder="e.g. The Glass Library" required>
+        </label>
+        <label>Author
+          <input type="text" name="author" placeholder="e.g. H. Marchetti" required>
+        </label>
+        <label>Category
+          <select name="category" id="category-select" required></select>
+        </label>
+        <label>Quantity
+          <input type="number" name="quantity" min="1" value="1" required>
+        </label>
+        <button type="submit" class="stamp-btn">Accession Book</button>
+      </form>
+      <div id="add-feedback" class="feedback"></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="search" class="panel">
+      <div class="panel-head"><h2>Search the Ledger</h2></div>
+      <form id="search-form" class="ledger-form inline">
+        <input type="text" name="q" placeholder="Title, author, category or ID&hellip;" required>
+        <button type="submit" class="stamp-btn">Search</button>
+      </form>
+      <div class="card-grid" id="search-grid"></div>
+    </section>
+
+    <!-- ISSUE -->
+    <section id="issue" class="panel">
+      <div class="panel-head"><h2>Issue a Book</h2></div>
+      <form id="issue-form" class="ledger-form inline">
+        <input type="text" name="book_id" placeholder="Book ID, e.g. BK001" required>
+        <input type="text" name="borrower" placeholder="Borrower name" required>
+        <button type="submit" class="stamp-btn">Stamp &ldquo;Issued&rdquo;</button>
+      </form>
+      <div id="issue-feedback" class="feedback"></div>
+    </section>
+
+    <!-- RETURN -->
+    <section id="return" class="panel">
+      <div class="panel-head"><h2>Return a Book</h2></div>
+      <form id="return-form" class="ledger-form inline">
+        <input type="text" name="book_id" placeholder="Book ID, e.g. BK001" required>
+        <button type="submit" class="stamp-btn">Stamp &ldquo;Returned&rdquo;</button>
+      </form>
+      <div id="return-feedback" class="feedback"></div>
+    </section>
+
+    <!-- AVAILABLE -->
+    <section id="available" class="panel">
+      <div class="panel-head">
+        <h2>Currently On the Shelf</h2>
+        <span class="panel-count" id="available-count"></span>
+      </div>
+      <div class="card-grid" id="available-grid"></div>
+    </section>
+
+    <!-- DELETE -->
+    <section id="delete" class="panel">
+      <div class="panel-head"><h2>Withdraw From Archive</h2></div>
+      <form id="delete-form" class="ledger-form inline">
+        <input type="text" name="book_id" placeholder="Book ID, e.g. BK001" required>
+        <button type="submit" class="stamp-btn danger">Withdraw Permanently</button>
+      </form>
+      <div id="delete-feedback" class="feedback"></div>
+    </section>
+
+  </main>
+
+  <footer class="library-footer">Circulation Registry &middot; Est. this term &middot; Handle with care</footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
